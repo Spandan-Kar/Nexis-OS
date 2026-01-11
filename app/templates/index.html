@@ -1,0 +1,194 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>CHAKRAVYUH 1.0 | OSINT Intelligence Engine</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <!-- Icons only -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+    <!-- Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@600;800&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+
+    <style>
+        body {
+            margin: 0;
+            padding: 32px;
+            background: #050b14;
+            color: #00ffc3;
+            font-family: "JetBrains Mono", monospace;
+        }
+
+        h1, h2 {
+            font-family: "Orbitron", sans-serif;
+            letter-spacing: 2px;
+        }
+
+        h1 {
+            margin-bottom: 6px;
+        }
+
+        .subtitle {
+            opacity: 0.75;
+            margin-bottom: 28px;
+        }
+
+        .panel {
+            background: rgba(6, 18, 35, 0.9);
+            border: 1px solid rgba(0, 255, 195, 0.35);
+            border-radius: 14px;
+            padding: 20px;
+            margin-bottom: 24px;
+        }
+
+        label {
+            display: block;
+            margin-bottom: 6px;
+            font-size: 13px;
+            opacity: 0.85;
+        }
+
+        input[type="text"] {
+            width: 100%;
+            padding: 12px;
+            background: #000;
+            border: 2px solid rgba(0, 255, 195, 0.45);
+            color: #fff;
+            border-radius: 8px;
+            font-size: 14px;
+        }
+
+        input[type="file"] {
+            margin-top: 6px;
+            color: #00ffc3;
+            font-size: 13px;
+        }
+
+        button {
+            width: 100%;
+            margin-top: 18px;
+            padding: 14px;
+            font-weight: 600;
+            font-size: 15px;
+            background: linear-gradient(90deg, #0066ff, #9d00ff);
+            color: #fff;
+            border: none;
+            border-radius: 10px;
+            cursor: pointer;
+        }
+
+        button:hover {
+            box-shadow: 0 0 18px rgba(0, 255, 195, 0.6);
+        }
+
+        pre {
+            background: #000;
+            border: 1px solid rgba(0, 255, 195, 0.35);
+            padding: 14px;
+            border-radius: 10px;
+            max-height: 320px;
+            overflow-y: auto;
+            font-size: 13px;
+            line-height: 1.45;
+        }
+
+        .risk-container {
+            background: #111;
+            border-radius: 20px;
+            overflow: hidden;
+            height: 18px;
+        }
+
+        .risk-bar {
+            height: 100%;
+            width: 0%;
+            background: linear-gradient(90deg, #00ff00, #ffff00, #ff0000);
+            transition: width 1.2s ease;
+        }
+
+        .risk-text {
+            margin-top: 10px;
+            font-size: 18px;
+            font-weight: 600;
+            text-align: center;
+        }
+
+        footer {
+            text-align: center;
+            font-size: 11px;
+            opacity: 0.55;
+            margin-top: 40px;
+        }
+    </style>
+</head>
+
+<body>
+
+    <h1>NEXIS OS</h1>
+    <div class="subtitle">OSINT Intelligence Engine — Mapping the Invisible Footprint</div>
+
+    <!-- TARGET INPUT -->
+    <div class="panel">
+        <h2>Target Acquisition</h2>
+
+        <!-- CRITICAL: enctype -->
+        <form id="scanForm" enctype="multipart/form-data">
+
+            <label for="username">Username / Email / Phone</label>
+            <input
+                id="username"
+                name="query"
+                type="text"
+                placeholder="john.doe1999@gmail.com"
+            >
+
+            <br><br>
+
+            <label for="image">Image Analysis</label>
+            <!-- CRITICAL: name=image -->
+            <input
+                id="image"
+                name="image"
+                type="file"
+                accept="image/*"
+            >
+
+            <button type="submit">
+                <i class="fas fa-bolt"></i> Initiate Deep Scan
+            </button>
+        </form>
+    </div>
+
+    <!-- OUTPUT -->
+    <div class="panel">
+        <h2>Unified Intelligence Output</h2>
+        <pre id="output">Awaiting input...</pre>
+    </div>
+
+    <!-- RISK -->
+    <div class="panel">
+        <h2>Risk Severity</h2>
+
+        <div class="risk-container">
+            <div id="riskBar" class="risk-bar"></div>
+        </div>
+
+        <div id="riskText" class="risk-text">--</div>
+    </div>
+
+    <!-- TIMELINE -->
+    <div class="panel">
+        <h2>Exposure Timeline</h2>
+        <pre id="timeline">No historical data</pre>
+    </div>
+
+    <footer>
+        CHAKRAVYUH 1.0 • Autonomous OSINT Intelligence Engine • Hackathon Build
+    </footer>
+
+    <!-- JS (unchanged) -->
+    <script src="/static/js/app.js"></script>
+
+</body>
+</html>
